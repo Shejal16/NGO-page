@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NGO / RWA Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage">
+    <div class="auth-container">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button id="loginBtn">Login</button>
+      <p class="link-text">Don't have an account? <span id="showSignup">Sign Up</span></p>
+      <p class="link-text"><span id="showForgot">Forgot Password?</span></p>
+      <p id="loginError" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signupPage" style="display:none;">
+    <div class="auth-container">
+      <h2>Sign Up</h2>
+      <input type="email" id="signupEmail" placeholder="Email">
+      <input type="password" id="signupPassword" placeholder="Password (min 4 chars)">
+      <button id="signupBtn">Sign Up</button>
+      <p class="link-text">Already have an account? <span id="showLogin">Login</span></p>
+      <p id="signupError" class="error-msg"></p>
+      <p id="signupSuccess" class="success-msg"></p>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD PAGE -->
+  <div id="forgotPage" style="display:none;">
+    <div class="auth-container">
+      <h2>Reset Password</h2>
+      <input type="email" id="forgotEmail" placeholder="Enter your registered email">
+      <button id="resetBtn">Reset Password</button>
+      <p class="link-text"><span id="backToLogin">Back to Login</span></p>
+      <p id="forgotMsg" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" style="display:none;">
+    <header>
+      <h1>🤝 NGO / RWA Dashboard</h1>
+      <p>Manage assigned civic issues effectively</p>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </header>
+
+    <main>
+      <!-- Summary Section -->
+      <section id="summary">
+        <div class="summary-card assigned">
+          <h2>📦 Assigned</h2>
+          <p id="assignedCount">0</p>
+        </div>
+        <div class="summary-card progress">
+          <h2>🚧 In Progress</h2>
+          <p id="inProgressCount">0</p>
+        </div>
+        <div class="summary-card resolved">
+          <h2>✅ Resolved</h2>
+          <p id="resolvedCount">0</p>
+        </div>
+      </section>
+
+      <!-- Issue List Section -->
+      <section id="issueList">
+        <h2>🗂️ Assigned Issues</h2>
+        <div id="issuesContainer">
+          <!-- Example Issue Card -->
+          <div class="issue-card">
+            <h3>Street Light Not Working</h3>
+            <p>Status: Resolved</p>
+
+            <!-- Photo Upload Section -->
+            <div class="photo-upload">
+              <label for="afterPhoto1">📸 Upload After Photo:</label>
+              <input type="file" id="afterPhoto1" accept="image/*">
+              <div class="preview-container">
+                <img id="photoPreview1" src="" alt="After photo preview" style="display:none; max-width: 200px; margin-top: 10px;">
+              </div>
+              <button class="upload-btn">Upload</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 CivicCare | Empowering Local Communities</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
